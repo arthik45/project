@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Task</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+    }
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      background-color: #023047;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 60px;
+      width: 250px;
+      transition: all 0.3s ease;
+      overflow-y: auto;
+    }
+    .sidebar a {
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .sidebar a:hover {
+      background-color: #03506f;
+    }
+    .sidebar i {
+      margin-right: 10px;
+    }
+
+    /* Content area */
+    .main-content {
+      margin-left: 250px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    /* Responsive sidebar */
+    @media (max-width: 768px) {
+      .sidebar {
+        left: -250px;
+      }
+      .sidebar.active {
+        left: 0;
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .stat-card img {
+            width: 40px;
+            height: 40px;
+        }
+        .stat-card h6 {
+            font-weight: bold;
+            margin: 0;
+        }
+        .stat-card small {
+            color: gray;
+        }
+        .filter-buttons .btn {
+            margin-right: 5px;
+        }
+  </style>
+</head>
+<body>
+
+<!--  Top Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <button class="btn btn-outline-light me-3 d-lg-none" id="toggleSidebar">
+  <i class="bi bi-list"></i>
+</button>
+
+    <a class="navbar-brand" href="#">NEZLAN</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" style="background-color: #f1c40f;">GOLD RATE: 22000</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">English</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">My Profile</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <a href="#" class="text-bg-primary"><i class="bi bi-speedometer2 "></i> Dashboard</a>
+  <a href="#"><i class="bi bi-people"></i> Users</a>
+  <a href="#"><i class="bi bi-person-lines-fill"></i> Contacts</a>
+  <a href="#"><i class="bi bi-box"></i> Item Master</a>
+  <a href="#"><i class="bi bi-cart"></i> Purchase</a>
+  <a href="#"><i class="bi bi-tag"></i> Tag List</a>
+  <a href="#"><i class="bi bi-basket"></i> Sales</a>
+  <a href="#"><i class="bi bi-check2-circle"></i> Approval</a>
+  <a href="#"><i class="bi bi-truck"></i> Order</a>
+  <a href="#"><i class="bi bi-box-seam"></i> Stock</a>
+  <a href="#"><i class="bi bi-file-earmark-text"></i> Quotation</a>
+  <a href="#"><i class="bi bi-list-task"></i> Lot</a>
+  <a href="#"><i class="bi bi-cash-stack"></i> Advance</a>
+  <a href="#"><i class="bi bi-receipt"></i> Payment Voucher</a>
+  <a href="#"><i class="bi bi-chat"></i> Chit</a>
+  <a href="#"><i class="bi bi-gear"></i> Smith</a>
+  <a href="#"><i class="bi bi-wallet2"></i> Expenses</a>
+  <a href="#"><i class="bi bi-grid"></i> Accounts</a>
+  <a href="#"><i class="bi bi-geo"></i> Places</a>
+  <a href="#"><i class="bi bi-envelope"></i> Messaging</a>
+  <a href="#"><i class="bi bi-building"></i> Branches</a>
+  <a href="#"><i class="bi bi-sliders"></i> Settings</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content ">
+
+     <h2 class="mt-5 ">Dashboard</h2>
+  <div class="container-fluid mt-6">
+
+    <div class="container my-4 mb-5" style="margin-top: 5;">
+    <!-- Filter Buttons -->
+    <div class="d-flex justify-content-end mb-3 mt-5 filter-buttons">
+        <button class="btn btn-info btn-sm text-white text-bg-primary">Today</button>
+        <button class="btn btn-info btn-sm text-white">Weekly</button>
+        <button class="btn btn-info btn-sm text-white">Monthly</button>
+        <button class="btn btn-info btn-sm text-white">Yearly</button>
+        <button class="btn btn-info btn-sm text-white">All</button>
+    </div>
+
+   
+
+    <!-- Cards Grid -->
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/shopping-cart.png" alt="Purchase">
+                <div>
+                    <h6>Purchase Weight</h6>
+                    <small>0.000 (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/stack-of-coins.png" alt="Sales">
+                <div>
+                    <h6>Sales Weight</h6>
+                    <small>16.500 (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/warehouse.png" alt="Total Stocks">
+                <div>
+                    <h6>Total Stocks</h6>
+                    <small>XXXXX (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/tag.png" alt="Tagged">
+                <div>
+                    <h6>Tagged Stocks</h6>
+                    <small>XXXXX (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/price-tag.png" alt="Non Tagged">
+                <div>
+                    <h6>Non Tagged Stocks</h6>
+                    <small>XXXXX (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/box.png" alt="Pure Stocks">
+                <div>
+                    <h6>Pure Stocks</h6>
+                    <small>XXXXX (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/oil-barrel.png" alt="Katcha">
+                <div>
+                    <h6>Katcha Items</h6>
+                    <small>XXXXX (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/gold-bars.png" alt="Old Items">
+                <div>
+                    <h6>Old Items</h6>
+                    <small>8.000 (g)</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <img src="https://img.icons8.com/color/48/task.png" alt="Pending">
+                <div>
+                    <h6>Pending Supplier due</h6>
+                    <small>0.000</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+
+    
+
+    <!-- Charts Section -->
+    <div class="row mb-5">
+
+        <div class="col-8 ms-4 mb-5">
+            <div class="card p-2 shadow-sm">
+                <canvas id="customerChart"></canvas>
+            </div>
+       </div>
+      
+
+      <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+          <h5 class="text-center">Sales Values - 2024</h5>
+          <canvas id="salesValueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+          <h5 class="text-center">GOLD- SILVER CHART</h5>
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Dynamic Table -->
+    <div class="card p-3 shadow-sm">
+      <h5 class="mb-3">Dynamic Totals Table</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle" id="dataTable">
+          <thead class="table-dark">
+            <tr>
+              <th>Item</th>
+              <th>Jan</th>
+              <th>Feb</th>
+              <th>Mar</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Product A</td>
+              <td><input type="number" class="form-control" value="0"></td>
+              <td><input type="number" class="form-control" value="0"></td>
+              <td><input type="number" class="form-control" value="0"></td>
+              <td class="row-total">0</td>
+            </tr>
+            <tr>
+              <td>Product B</td>
+              <td><input type="number" class="form-control" value="0"></td>
+              <td><input type="number" class="form-control" value="0"></td>
+              <td><input type="number" class="form-control" value="0"></td>
+              <td class="row-total">0</td>
+            </tr>
+          </tbody>
+          <tfoot class="table-dark">
+            <tr>
+              <th>Total</th>
+              <th class="col-total">0</th>
+              <th class="col-total">0</th>
+              <th class="col-total">0</th>
+              <th id="grandTotal">0</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('toggleSidebar').addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('active');
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/chart-config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
